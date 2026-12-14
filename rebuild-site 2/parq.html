@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAR-Q health questionnaire | Rebuilt By Scarbs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-weight:900;font-display:swap;src:url(/fonts/bsd-900.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-weight:700;font-display:swap;src:url(/fonts/bsd-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(/fonts/ips-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(/fonts/ips-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(/fonts/ipm-500.woff2) format('woff2')}
+:root{--page:#FAFAFA;--surface:#FFFFFF;--dark:#0E1716;--dark2:#182423;--ink:#13201E;--ink-soft:#4A5654;--steel:#A4A4A4;--line:#E1E1DF;--teal:#008080;--teal-deep:#045F5F;--teal-bright:#2FD6C6;--amber-bg:#FFF4E5;--amber-border:#E8C989;--amber-ink:#6B4E12;--err:#B3261E;
+--display:'Big Shoulders Display','Arial Narrow',sans-serif;--body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,sans-serif;--mono:'IBM Plex Mono','Courier New',monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:900;text-transform:uppercase;margin:0;line-height:1}
+.wrap{max-width:880px;margin:0 auto;padding:0 40px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+:focus-visible{outline:2px solid var(--teal-bright);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--dark);color:#fff;padding:28px 0 72px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:64px}
+.brand svg{width:34px;height:auto}
+.brand span{font:900 26px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.brand b{color:var(--teal-bright);font-weight:900}
+header .eyebrow{color:var(--teal-bright);margin-bottom:16px}
+header h1{font-size:clamp(44px,8vw,68px);line-height:.96;max-width:12ch}
+header p{color:#C9D0CF;max-width:60ch;margin:24px 0 0;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:28px;font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.meta i{font-style:normal;color:var(--teal-bright)}
+</style>
+<header>
+  <div class="wrap">
+    <div class="brand" aria-label="Rebuilt By Scarbs">
+      <svg viewBox="0 0 106.02 130.08" aria-hidden="true"><g fill="#2FD6C6"><path d="M72.71,90.09l-6.92-11.750c-.74-1.26-.47-2.61.7-3.46l6.64-4.83c.67-.49.97-1.26.97-2.09v-16.44c0-.7-.16-1.33-.64-1.78l-2.09-1.97c-1.08-1.07-2.38-1.99-4.030-1.99h-34.69s-.04,51.770-.04,51.77l-4.27-2.51c-.36-.31-.57-.59-.57-1.16v-50.64c0-1.5,1.09-2.38,2.52-2.38l38.34.04c3.42,0,7.72,4.42,9.76,7.3.36.5.58,1.03.58,1.68v18.58c.05,1.85-.72,3.34-2,4.63-1.76,1.78-3.79,3.19-5.92,4.61l5.37,9.1,3.5,6.08c.33.57.18,1.18-.39,1.57l-2.3,1.56c-.45.31-.93.16-1.17-.25l-3.36-5.66Z"/><path d="M69.65,25.54l-13.23-5.56-2.98-1.11c-.65-.24-1.42.13-2.08.41l-16.34,6.83-15.33,6.39,20.54-4.3-.02,8.21-3.36,3.55c.87.05,1.55-.16,2.35-.31,10.52-1.94,17.39-2.01,28.01.07.76.15,1.35.28,1.97.2l-3.36-3.42-.02-8.32,18.41,3.86c.71.15,1.27.46,2.04.38l-16.58-6.86ZM44.18,35.75l.03-4.93c1.12,1.38,2.2,2.57,3.19,4.31l-3.23.62ZM50.21,30.73c-2.04.69-3.790.17-5.11-1.51-.31-.63.24-1.53.58-2.06l5.44.06c.46.09.38,1.06.18,1.36-.42.65-.38,1.6-1.09,2.14ZM53.13,35.91c-.72.09-1.28-.97-1.71-1.44.39-.71.92-1.15,1.57-1.62.65.44,1.14.95,1.63,1.66-.38.42-.8,1.23-1.5,1.4ZM55.65,30.83l-1.14-2.85c-.11-.26.06-.82.39-.81l5.16.03c.37.48.94,1.37.72,2.04-1.27,1.75-2.99,2-5.13,1.6ZM58.57,35.18c.87-1.69,1.85-3.06,3.18-4.43l.04,5-3.21-.57Z"/><path d="M106.02,49.93v-26.75c0-1.29-.92-2.15-2.08-2.5-13.61-4.17-28.5-9.28-41.08-15.89L54.47.39c-.88-.46-1.87-.56-2.79-.04-12.5,6.96-25.49,12.71-39.15,17.01l-10.46,3.3C.75,21.070,0,22.050,0,23.47v26.79s1.35,4.86,1.35,4.86l3.04,10.3-.08,26.7c0,1.66.58,3.05,1.71,4.2,4.37,4.69,9.11,8.89,14.15,12.89,8.68,6.89,17.87,13.010,27.5,18.46l3.82,2.05c.95.51,2.08.49,3.08-.07l10.2-5.77c8.75-5.35,17.07-11.2,24.9-17.83,3.6-3.05,7.01-6.14,10.17-9.59,1.04-1.16,1.81-2.39,1.81-4.01v-27.02s3.69-12.73,3.69-12.73l.68-2.76ZM101.19,49.49l-2.77,9.7-1.53,5.61v26.67c0,.91-.29,1.53-.88,2.1l-5.69,5.5c-5.51,4.97-11.27,9.43-17.44,13.73-6.43,4.49-12.92,8.54-19.86,12.2-11.17-6.11-21.87-13.13-31.76-21.24-3.97-3.26-7.75-6.59-11.25-10.28-.53-.61-.84-1.16-.84-2.01l.05-26.69-2.14-7.6-2.23-7.53.02-24.79c16.64-4.94,32.26-11.060,47.36-19.25.38-.3.72-.4,1.17-.25l14.82,7.38c10.73,4.84,21.71,8.82,33.02,12.15l-.04,24.61Z"/><path d="M64.94,101.66l-5.93-10.73-6.65-11.96c-.18-.33-.58-.53-.93-.53h-3.67c-1.19,0-2.26.92-2.26,2.22v25.39c0,.84.41,1.44,1.06,1.87l1.94,1.3,3.24,1.95c.73.44,1.59.56,2.4.03l9.96-6.42c1.18-.76,1.53-1.85.83-3.11ZM53.08,106.24l-2.77-1.69.03-19.3,6.25,11.33,2.92,5.24-6.42,4.430Z"/><path d="M61.37,59.09c-.01-2.34-1.85-4.18-4.21-4.18h-9.24c-1.33,0-2.42,1.03-2.42,2.39l.03,9.040c0,1.44,1.2,2.33,2.55,2.32l9.32-.07c2.37-.02,4.010-2.1,4-4.31l-.03-5.2ZM50.32,63.84v-4.17s6.2,0,6.2,0v4.17s-6.2,0-6.2,0Z"/></g></svg>
+      <span>Rebuilt <b>By Scarbs</b></span>
+    </div>
+    <div class="eyebrow">The Rebuild · Client onboarding</div>
+    <h1>Health questionnaire (PAR-Q)</h1>
+    <p>Before we load a bar, I need to know what we're working with. Answer honestly. Nothing here rules you out. It tells me what the plan has to work around.</p>
+    <div class="meta"><span><i>4</i> sections</span><span><i>~3</i> minutes</span><span>Signed copy for you and me</span></div>
+  </div>
+</header>
+
+<style>
+main{padding:56px 0 96px}
+.sec{background:var(--surface);border:1px solid var(--line);padding:32px 28px;margin-bottom:24px}
+@media(max-width:600px){.sec{padding:24px 18px}}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.num{font:900 42px/1 var(--display);color:var(--teal)}
+.sec h2{font-size:clamp(28px,5vw,38px);line-height:1.05}
+.sub{color:var(--ink-soft);font-size:15px;margin:0 0 24px}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+input[type=text],input[type=email],input[type=date],textarea{width:100%;font:400 16px/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid #C9CCCA;border-radius:0;padding:12px 14px;min-height:46px}
+input:focus,textarea:focus{border-color:var(--teal);outline:2px solid var(--teal-bright);outline-offset:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.grid .full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.req{color:var(--teal-deep);font:500 11px var(--mono);letter-spacing:.08em;margin-left:6px;text-transform:uppercase}
+.err-msg{display:none;color:var(--err);font-size:14px;margin-top:6px}
+.bad .err-msg{display:block}
+.bad input,.bad textarea{border-color:var(--err)}
+</style>
+<main>
+<form id="parq" class="wrap" novalidate>
+  <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+  <section class="sec" aria-labelledby="h1s">
+    <div class="sec-head"><span class="num">01</span><h2 id="h1s">Your details</h2></div>
+    <p class="sub">So I know whose answers these are.</p>
+    <div class="grid">
+      <div class="field full" id="f-name"><label class="f" for="name">Full name<span class="req">Required</span></label><input id="name" type="text" autocomplete="name"><div class="err-msg">Add your full name.</div></div>
+      <div class="field" id="f-dob"><label class="f" for="dob">Date of birth<span class="req">Required</span></label><input id="dob" type="date" autocomplete="bday"><div class="err-msg">Add your date of birth.</div></div>
+      <div class="field" id="f-email"><label class="f" for="email">Email<span class="req">Required</span></label><input id="email" type="email" autocomplete="email"><div class="err-msg">Add a valid email address.</div></div>
+    </div>
+  </section>
+
+<style>
+.q{border:0;border-top:1px solid var(--line);margin:0;padding:20px 0;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q legend{display:contents}
+.qn{font:500 13px/1.7 var(--mono);color:var(--teal-deep)}
+.qt{font-size:16px;line-height:1.5}
+.yn{display:flex;gap:8px}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:0 14px;border:1px solid #C9CCCA;border-radius:2px;font:600 15px var(--body);cursor:pointer;background:var(--surface);transition:background .15s,color .15s,border-color .15s}
+.yn input:focus-visible+label{outline:2px solid var(--teal-bright);outline-offset:2px}
+.yn input[value=no]:checked+label{background:var(--teal);border-color:var(--teal);color:#fff}
+.yn input[value=yes]:checked+label{background:var(--amber-ink);border-color:var(--amber-ink);color:#fff}
+.q .err-msg{grid-column:2/-1}
+.q.bad .qt{color:var(--err)}
+@media(max-width:600px){.q{grid-template-columns:24px minmax(0,1fr)}.yn{grid-column:2}}
+.note{background:var(--amber-bg);border:1px solid var(--amber-border);color:var(--amber-ink);padding:16px 18px;font-size:15px;margin-top:8px;display:none}
+.note.on{display:block}
+.note strong{display:block;margin-bottom:4px}
+.count{font:500 12px var(--mono);color:var(--ink-soft);text-align:right;margin-top:4px}
+#f-details{margin-top:24px}
+</style>
+  <section class="sec" aria-labelledby="h2s">
+    <div class="sec-head"><span class="num">02</span><h2 id="h2s">Health questions</h2></div>
+    <p class="sub">Answer yes or no to each. A yes doesn't mean we can't train. It means I'll ask a couple more questions first.</p>
+    <div id="qs"></div>
+    <div class="note" id="yesNote" role="status"><strong>You've answered yes to at least one question.</strong>Fill in the details box below. Depending on what it is, I may ask you to get the go-ahead from your GP or physio before we start. That protects you, and it means I can program properly around it.</div>
+    <div class="field" id="f-details">
+      <label class="f" for="details">If you answered yes to any of the above, give me the details of the condition or injury and any advice your doctor or physio has given you<span class="req" id="detReq" hidden>Required</span></label>
+      <textarea id="details" rows="5" maxlength="1000" placeholder="e.g. Left knee ACL reconstruction, March 2025. Physio cleared me for full squats in September, still avoiding jumping."></textarea>
+      <div class="count"><span id="cnt">0</span> / 1000</div>
+      <div class="err-msg">You answered yes above, so I need the details here.</div>
+    </div>
+  </section>
+
+<style>
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin:0 auto}
+.map{text-align:center}
+.map svg{width:100%;height:auto;max-height:440px;touch-action:manipulation}
+.map svg .p{cursor:pointer;transition:fill .15s}
+.map svg .p:hover{stroke:var(--teal)}
+.map svg .p:focus-visible{outline:none;stroke:var(--teal-bright);stroke-width:3}
+.cap{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;min-height:36px;align-items:center}
+.chip{font:700 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--teal);color:#fff;border:0;padding:10px 12px;border-radius:2px;cursor:pointer}
+.chip:hover{background:var(--teal-deep)}
+.none{color:var(--ink-soft);font-size:15px}
+.clear{background:none;border:0;color:var(--teal);font:600 15px var(--body);text-decoration:underline;cursor:pointer;padding:8px 0;margin-left:auto}
+</style>
+  <section class="sec" aria-labelledby="h3s">
+    <div class="sec-head"><span class="num">03</span><h2 id="h3s">Problem areas</h2></div>
+    <p class="sub">Tap anywhere you have an ongoing or chronic injury, niggle or issue. Tap again to remove it. Skip this if you've got nothing.</p>
+    <div class="maps">
+      <div class="map"><svg id="mapF" viewBox="0 0 200 430" role="group" aria-label="Body map, front"></svg><div class="cap">Front</div></div>
+      <div class="map"><svg id="mapB" viewBox="0 0 200 430" role="group" aria-label="Body map, back"></svg><div class="cap">Back</div></div>
+    </div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+  </section>
+
+<style>
+.decl{background:var(--page);border:1px solid var(--line);padding:18px 20px;font-size:15px;color:var(--ink-soft);margin-bottom:20px}
+.decl ul{margin:8px 0 0;padding-left:20px}
+.decl li{margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin-bottom:28px;cursor:pointer}
+.check input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+.tabs{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;font:600 15px var(--body);color:var(--ink-soft);padding:10px 16px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{color:var(--teal-deep);border-bottom-color:var(--teal)}
+.pad{position:relative;border:1px solid #C9CCCA;background:var(--surface);height:180px}
+.pad canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad .base{position:absolute;left:24px;right:24px;bottom:38px;border-top:1px dashed var(--steel);pointer-events:none}
+.pad .hint{position:absolute;left:24px;bottom:12px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--steel);pointer-events:none}
+.pad .undo{position:absolute;top:8px;right:8px;background:var(--surface);border:1px solid var(--line);border-radius:2px;font:600 14px var(--body);color:var(--ink);padding:8px 12px;cursor:pointer}
+#typed{font:600 40px/1.2 'Caveat',cursive;height:96px}
+.bad .pad{border-color:var(--err)}
+.submit{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:2px;font:600 15px/1 var(--body);padding:18px 26px;min-height:52px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--teal-deep)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.small{font-size:14px;color:var(--ink-soft);max-width:42ch;margin:0}
+#formErr{display:none;background:#FCEDEC;border:1px solid #E8B4B0;color:var(--err);padding:14px 16px;font-size:15px;margin-top:20px}
+#formErr.on{display:block}
+</style>
+  <section class="sec" aria-labelledby="h4s">
+    <div class="sec-head"><span class="num">04</span><h2 id="h4s">Declaration and signature</h2></div>
+    <div class="decl">
+      By signing, you confirm that:
+      <ul>
+        <li>you've read and answered every question honestly and to the best of your knowledge;</li>
+        <li>you'll tell me straight away if anything about your health changes, or if anything you've answered here stops being true;</li>
+        <li>you'll stop training and tell me if you feel pain, dizziness, chest discomfort or anything that doesn't feel right;</li>
+        <li>you're taking part in training voluntarily and understand that physical exercise carries some risk.</li>
+      </ul>
+    </div>
+    <div class="field" id="f-agree"><label class="check"><input type="checkbox" id="agree"><span>I've read and agree to the declaration above</span></label><div class="err-msg" style="margin-top:-20px;margin-bottom:20px">Tick to confirm you agree.</div></div>
+
+    <div class="field" id="f-sig">
+      <label class="f">Signature<span class="req">Required</span></label>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" id="tDraw" aria-selected="true">Draw</button>
+        <button type="button" class="tab" role="tab" id="tType" aria-selected="false">Type</button>
+      </div>
+      <div id="drawWrap" class="pad"><canvas id="sig" aria-label="Signature pad: draw your signature"></canvas><div class="base"></div><div class="hint">Sign above the line</div><button type="button" class="undo" id="clearSig">Clear</button></div>
+      <div id="typeWrap" hidden><input type="text" id="typed" aria-label="Type your signature" placeholder="Your name"></div>
+      <div class="err-msg">Add your signature.</div>
+    </div>
+    <div class="grid" style="margin-top:20px">
+      <div class="field"><label class="f" for="signDate">Date</label><input id="signDate" type="text" readonly></div>
+    </div>
+
+    <div class="submit">
+      <button type="submit" class="btn" id="go">Sign and download PDF</button>
+      <p class="small" id="sendMsg">A signed PDF downloads to you and a copy comes straight to me. Nothing is stored on this website.</p>
+    </div>
+    <div id="formErr" role="alert"></div>
+  </section>
+</form>
+</main>
+
+<style>
+footer{background:var(--dark);color:var(--steel);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:#fff;font:900 20px/1 var(--display);text-transform:uppercase}
+footer b span{color:var(--teal-bright)}
+</style>
+<footer><div class="wrap"><b>Rebuilt <span>By Scarbs</span></b><span>Confidential health information · rebuiltbyscarbs.co.uk</span></div></footer>
+
+<script src="/js/jspdf.umd.min.js"></script>
+<script>
+{
+const LOGO='<path d="M72.71,90.09l-6.92-11.750c-.74-1.26-.47-2.61.7-3.46l6.64-4.83c.67-.49.97-1.26.97-2.09v-16.44c0-.7-.16-1.33-.64-1.78l-2.09-1.97c-1.08-1.07-2.38-1.99-4.030-1.99h-34.69s-.04,51.770-.04,51.77l-4.27-2.51c-.36-.31-.57-.59-.57-1.16v-50.64c0-1.5,1.09-2.38,2.52-2.38l38.34.04c3.42,0,7.72,4.42,9.76,7.3.36.5.58,1.03.58,1.68v18.58c.05,1.85-.72,3.34-2,4.63-1.76,1.78-3.79,3.19-5.92,4.61l5.37,9.1,3.5,6.08c.33.57.18,1.18-.39,1.57l-2.3,1.56c-.45.31-.93.16-1.17-.25l-3.36-5.66Z"/><path d="M69.65,25.54l-13.23-5.56-2.98-1.11c-.65-.24-1.42.13-2.08.41l-16.34,6.83-15.33,6.39,20.54-4.3-.02,8.21-3.36,3.55c.87.05,1.55-.16,2.35-.31,10.52-1.94,17.39-2.01,28.01.07.76.15,1.35.28,1.97.2l-3.36-3.42-.02-8.32,18.41,3.86c.71.15,1.27.46,2.04.38l-16.58-6.86ZM44.18,35.75l.03-4.93c1.12,1.38,2.2,2.57,3.19,4.31l-3.23.62ZM50.21,30.73c-2.04.69-3.790.17-5.11-1.51-.31-.63.24-1.53.58-2.06l5.44.06c.46.09.38,1.06.18,1.36-.42.65-.38,1.6-1.09,2.14ZM53.13,35.91c-.72.09-1.28-.97-1.71-1.44.39-.71.92-1.15,1.57-1.62.65.44,1.14.95,1.63,1.66-.38.42-.8,1.23-1.5,1.4ZM55.65,30.83l-1.14-2.85c-.11-.26.06-.82.39-.81l5.16.03c.37.48.94,1.37.72,2.04-1.27,1.75-2.99,2-5.13,1.6ZM58.57,35.18c.87-1.69,1.85-3.06,3.18-4.43l.04,5-3.21-.57Z"/><path d="M106.02,49.93v-26.75c0-1.29-.92-2.15-2.08-2.5-13.61-4.17-28.5-9.28-41.08-15.89L54.47.39c-.88-.46-1.87-.56-2.79-.04-12.5,6.96-25.49,12.71-39.15,17.01l-10.46,3.3C.75,21.070,0,22.050,0,23.47v26.79s1.35,4.86,1.35,4.86l3.04,10.3-.08,26.7c0,1.66.58,3.05,1.71,4.2,4.37,4.69,9.11,8.89,14.15,12.89,8.68,6.89,17.87,13.010,27.5,18.46l3.82,2.05c.95.51,2.08.49,3.08-.07l10.2-5.77c8.75-5.35,17.07-11.2,24.9-17.83,3.6-3.05,7.01-6.14,10.17-9.59,1.04-1.16,1.81-2.39,1.81-4.01v-27.02s3.69-12.73,3.69-12.73l.68-2.76ZM101.19,49.49l-2.77,9.7-1.53,5.61v26.67c0,.91-.29,1.53-.88,2.1l-5.69,5.5c-5.51,4.97-11.27,9.43-17.44,13.73-6.43,4.49-12.92,8.54-19.86,12.2-11.17-6.11-21.87-13.13-31.76-21.24-3.97-3.26-7.75-6.59-11.25-10.28-.53-.61-.84-1.16-.84-2.01l.05-26.69-2.14-7.6-2.23-7.53.02-24.79c16.64-4.94,32.26-11.060,47.36-19.25.38-.3.72-.4,1.17-.25l14.82,7.38c10.73,4.84,21.71,8.82,33.02,12.15l-.04,24.61Z"/><path d="M64.94,101.66l-5.93-10.73-6.65-11.96c-.18-.33-.58-.53-.93-.53h-3.67c-1.19,0-2.26.92-2.26,2.22v25.39c0,.84.41,1.44,1.06,1.87l1.94,1.3,3.24,1.95c.73.44,1.59.56,2.4.03l9.96-6.42c1.18-.76,1.53-1.85.83-3.11ZM53.08,106.24l-2.77-1.69.03-19.3,6.25,11.33,2.92,5.24-6.42,4.430Z"/><path d="M61.37,59.09c-.01-2.34-1.85-4.18-4.21-4.18h-9.24c-1.33,0-2.42,1.03-2.42,2.39l.03,9.040c0,1.44,1.2,2.33,2.55,2.32l9.32-.07c2.37-.02,4.010-2.1,4-4.31l-.03-5.2ZM50.32,63.84v-4.17s6.2,0,6.2,0v4.17s-6.2,0-6.2,0Z"/>';
+const QS=[
+ 'Has your doctor ever said that you have a heart condition and recommended only medically supervised activity?',
+ 'Do you frequently have pains in your chest when you perform physical activity?',
+ 'Have you had chest pain when you were not doing physical activity?',
+ 'Do you lose your balance due to dizziness or do you ever lose consciousness?',
+ 'Do you have a bone, joint or any other health problem that causes you pain or limitations that must be addressed when exercising?',
+ 'Have you had a recent surgery?'
+];
+const $=id=>document.getElementById(id);
+$('qs').innerHTML=QS.map((t,i)=>`<fieldset class="q field" id="f-q${i}"><legend><span class="qn">${i+1}</span><span class="qt">${t}</span></legend>
+<div class="yn"><input type="radio" name="q${i}" id="q${i}y" value="yes"><label for="q${i}y">Yes</label><input type="radio" name="q${i}" id="q${i}n" value="no"><label for="q${i}n">No</label></div>
+<div class="err-msg">Pick yes or no.</div></fieldset>`).join('');
+
+const ans=i=>{const c=document.querySelector(`input[name=q${i}]:checked`);return c?c.value:null};
+const anyYes=()=>QS.some((_,i)=>ans(i)==='yes');
+function syncYes(){const y=anyYes();$('yesNote').classList.toggle('on',y);$('detReq').hidden=!y}
+$('qs').addEventListener('change',e=>{syncYes();e.target.closest('.field').classList.remove('bad')});
+$('details').addEventListener('input',e=>{$('cnt').textContent=e.target.value.length;$('f-details').classList.remove('bad')});
+
+// date
+const today=new Date();
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+$('signDate').value=fmt(today);
+
+// body map
+const C=[['Head','Head','e',100,32,19,23],['Neck','Neck','r',91,55,18,14],['Chest','Upper back','r',73,70,54,50],['Abdomen','Lower back','r',76,121,48,43],['Hips / groin','Glutes','r',74,165,52,30]];
+const P=[['shoulder','shoulder','e',64,82,15,13],['upper arm','tricep','r',46,96,17,52],['elbow','elbow','e',54,156,10,8],['forearm','forearm','r',45,165,16,48],['wrist / hand','wrist / hand','e',52,226,10,14],['quad','hamstring','r',74,197,25,84],['knee','back of knee','e',86,291,12,10],['shin','calf','r',76,302,20,76],['ankle / foot','achilles / heel','e',86,390,12,10]];
+const sel=new Map();
+const OFF='#ECEDEB',ON='#008080';
+function shape(t,x,y,a,b,key,label){
+ const common=`class="p" tabindex="0" role="checkbox" aria-checked="false" data-k="${key}" data-l="${label}" fill="${OFF}" stroke="#C9CCCA" stroke-width="1.2"`;
+ return t==='e'?`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" ${common}><title>${label}</title></ellipse>`
+  :`<rect x="${x}" y="${y}" width="${a}" height="${b}" rx="7" ${common}><title>${label}</title></rect>`;
+}
+function build(svg,view){
+ const back=view==='B';let h='';
+ C.forEach(([f,bk,t,x,y,a,b],i)=>{h+=shape(t,x,y,a,b,`${view}c${i}`,back?bk:f)});
+ P.forEach(([f,bk,t,x,y,a,b],i)=>{
+  const nm=back?bk:f;
+  const leftSide=back?'Left':'Right';const rightSide=back?'Right':'Left';
+  h+=shape(t,x,y,a,b,`${view}p${i}L`,`${leftSide} ${nm}`);
+  const mx=t==='e'?200-x:200-x-a;
+  h+=shape(t,mx,y,a,b,`${view}p${i}R`,`${rightSide} ${nm}`);
+ });
+ const l=back?'L':'R',r=back?'R':'L';
+ h+=`<text x="22" y="20" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="500" fill="#4A5654">${l}</text><text x="170" y="20" font-family="IBM Plex Mono,monospace" font-size="13" font-weight="500" fill="#4A5654">${r}</text>`;
+ svg.innerHTML=h;
+}
+build($('mapF'),'F');build($('mapB'),'B');
+function toggle(el){
+ const k=el.dataset.k,on=!sel.has(k);
+ on?sel.set(k,el.dataset.l):sel.delete(k);
+ el.setAttribute('fill',on?ON:OFF);el.setAttribute('aria-checked',on);
+ renderChips();
+}
+function renderChips(){
+ const c=$('chips');
+ if(!sel.size){c.innerHTML='<span class="none">No areas selected.</span>';return}
+ c.innerHTML=[...sel].map(([k,l])=>`<button type="button" class="chip" data-k="${k}" aria-label="Remove ${l}">${l} ✕</button>`).join('')+'<button type="button" class="clear" id="clearAll">Clear all</button>';
+}
+document.querySelectorAll('.map svg').forEach(s=>{
+ s.addEventListener('click',e=>{const p=e.target.closest('.p');if(p)toggle(p)});
+ s.addEventListener('keydown',e=>{const p=e.target.closest('.p');if(p&&(e.key===' '||e.key==='Enter')){e.preventDefault();toggle(p)}});
+});
+$('chips').addEventListener('click',e=>{
+ if(e.target.id==='clearAll'){[...sel.keys()].forEach(k=>toggle(document.querySelector(`[data-k="${k}"]`)));return}
+ const b=e.target.closest('.chip');if(b)toggle(document.querySelector(`.p[data-k="${b.dataset.k}"]`));
+});
+renderChips();
+
+// signature
+const cv=$('sig'),ctx=cv.getContext('2d');let strokes=[],cur=null,mode='draw';
+function sizePad(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);redraw()}
+function redraw(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#13201E';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';
+ strokes.forEach(s=>{ctx.beginPath();s.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.length===1)ctx.lineTo(s[0][0]+.1,s[0][1]);ctx.stroke()})}
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);redraw();$('f-sig').classList.remove('bad')});
+cv.addEventListener('pointermove',e=>{if(!cur)return;cur.push(pt(e));redraw()});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>cur=null));
+$('clearSig').addEventListener('click',()=>{strokes=[];redraw()});
+const ro=new ResizeObserver(sizePad);ro.observe(cv);
+function setMode(m){mode=m;$('tDraw').setAttribute('aria-selected',m==='draw');$('tType').setAttribute('aria-selected',m==='type');$('drawWrap').hidden=m!=='draw';$('typeWrap').hidden=m!=='type';if(m==='draw')sizePad();else $('typed').focus()}
+$('tDraw').addEventListener('click',()=>setMode('draw'));$('tType').addEventListener('click',()=>setMode('type'));
+$('typed').addEventListener('input',()=>$('f-sig').classList.remove('bad'));
+['name','dob','email'].forEach(id=>$(id).addEventListener('input',()=>$('f-'+id).classList.remove('bad')));
+$('agree').addEventListener('change',()=>$('f-agree').classList.remove('bad'));
+
+const hasSig=()=>mode==='draw'?strokes.some(s=>s.length>1):$('typed').value.trim().length>1;
+function sigImage(){
+ const c=document.createElement('canvas');c.width=900;c.height=240;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,240);
+ if(mode==='type'){x.fillStyle='#13201E';x.font="600 110px Caveat, cursive";x.textBaseline='middle';x.fillText($('typed').value.trim(),20,125,860);}
+ else{x.drawImage(cv,0,0,cv.width,cv.height,0,0,900,900*cv.height/cv.width>240?240:900*cv.height/cv.width)}
+ return c.toDataURL('image/jpeg',.92);
+}
+
+function validate(){
+ const bad=[];const mark=(id,ok)=>{$(id).classList.toggle('bad',!ok);if(!ok)bad.push(id)};
+ mark('f-name',$('name').value.trim().length>1);
+ mark('f-dob',!!$('dob').value);
+ mark('f-email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim()));
+ QS.forEach((_,i)=>mark('f-q'+i,!!ans(i)));
+ mark('f-details',!anyYes()||$('details').value.trim().length>2);
+ mark('f-agree',$('agree').checked);
+ mark('f-sig',hasSig());
+ return bad;
+}
+
+function svgImg(svg){
+ return new Promise(res=>{
+  let xml=new XMLSerializer().serializeToString(svg);if(!/^<svg[^>]*xmlns=/.test(xml))xml=xml.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=400;c.height=860;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,400,860);x.drawImage(im,0,0,400,860);res(c.toDataURL('image/jpeg',.9))};
+  im.onerror=()=>res(null);
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
+ });
+}
+function headerImg(){
+ return new Promise(async res=>{
+  try{await Promise.all([document.fonts.load('900 60px "Big Shoulders Display"'),document.fonts.load('500 20px "IBM Plex Mono"')])}catch(e){}
+  const c=document.createElement('canvas');c.width=1260;c.height=228;const x=c.getContext('2d');
+  x.fillStyle='#0E1716';x.fillRect(0,0,1260,228);
+  x.fillStyle='#008080';x.fillRect(0,220,1260,8);
+  const im=new Image();
+  im.onload=()=>{x.drawImage(im,96,44,106,130);
+   x.textBaseline='alphabetic';x.font='900 76px "Big Shoulders Display"';x.fillStyle='#fff';x.fillText('REBUILT',232,108);
+   const w=x.measureText('REBUILT ').width;x.fillStyle='#2FD6C6';x.fillText('BY SCARBS',232+w,108);
+   x.font='500 22px "IBM Plex Mono"';x.fillStyle='#A4A4A4';x.fillText('PAR-Q  ·  HEALTH QUESTIONNAIRE  ·  THE REBUILD',234,158);
+   res(c.toDataURL('image/jpeg',.92))};
+  im.onerror=()=>res(c.toDataURL('image/jpeg',.92));
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 106.02 130.08"><g fill="#2FD6C6">${LOGO}</g></svg>`);
+ });
+}
+
+async function makePDF(){
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',compress:true});
+ const W=210,M=16,TW=W-2*M;let y;
+ const name=$('name').value.trim(),email=$('email').value.trim();
+ const dob=new Date($('dob').value+'T12:00:00');
+ const signedAt=new Date();
+ const ink=()=>doc.setTextColor(19,32,30),soft=()=>doc.setTextColor(74,86,84);
+ const ensure=h=>{if(y+h>278){doc.addPage();y=20}};
+ const section=t=>{ensure(16);y+=4;doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(4,95,95);doc.setCharSpace(.6);doc.text(t.toUpperCase(),M,y);doc.setCharSpace(0);y+=2.5;doc.setDrawColor(225,225,223);doc.setLineWidth(.3);doc.line(M,y,W-M,y);y+=6};
+ const kv=(k,v)=>{doc.setFont('helvetica','normal');doc.setFontSize(9);soft();doc.text(k,M,y);doc.setFontSize(11);ink();doc.text(v,M+38,y);y+=6.5};
+
+ doc.addImage(await headerImg(),'JPEG',0,0,210,38);y=48;
+ section('Client details');
+ kv('Name',name);kv('Date of birth',fmt(dob));kv('Email',email);kv('Completed',fmt(signedAt)+', '+signedAt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
+
+ section('Health questions');
+ QS.forEach((q,i)=>{
+  doc.setFont('helvetica','normal');doc.setFontSize(10.5);
+  const lines=doc.splitTextToSize(q,TW-30);ensure(lines.length*5+4);
+  ink();doc.text(`${i+1}.`,M,y);doc.text(lines,M+7,y);
+  const a=ans(i)==='yes';doc.setFont('helvetica','bold');
+  a?doc.setTextColor(107,78,18):doc.setTextColor(0,128,128);
+  doc.text(a?'YES':'NO',W-M,y,{align:'right'});
+  y+=lines.length*4.8+3.5;
+ });
+ section('Condition / injury details');
+ doc.setFont('helvetica','normal');doc.setFontSize(10.5);ink();
+ const det=$('details').value.trim()||'None given.';
+ doc.splitTextToSize(det,TW).forEach(l=>{ensure(6);doc.text(l,M,y);y+=4.8});
+
+ ensure(112);section('Ongoing or chronic problem areas');
+ const [f,b]=await Promise.all([svgImg($('mapF')),svgImg($('mapB'))]);
+ const top=y;
+ if(f)doc.addImage(f,'JPEG',M,top,40,86);if(b)doc.addImage(b,'JPEG',M+44,top,40,86);
+ doc.setFontSize(8);soft();doc.text('FRONT',M+20,top+90,{align:'center'});doc.text('BACK',M+64,top+90,{align:'center'});
+ doc.setFontSize(10.5);ink();
+ const areas=[...new Set(sel.values())];
+ let ly=top+4;
+ if(!areas.length)doc.text('None selected.',M+92,ly);
+ areas.forEach(a=>{doc.setFillColor(0,128,128);doc.rect(M+92,ly-2.6,2.4,2.4,'F');doc.text(a.charAt(0).toUpperCase()+a.slice(1),M+97,ly);ly+=6});
+ y=top+96;
+
+ section('Declaration');
+ doc.setFont('helvetica','normal');doc.setFontSize(9.5);ink();
+ const decl=[...document.querySelectorAll('.decl li')].map(li=>'• '+li.textContent);
+ decl.unshift('By signing, '+name+' confirmed that:');
+ decl.forEach(t=>doc.splitTextToSize(t,TW).forEach(l=>{ensure(6);doc.text(l,M,y);y+=4.4}));
+ y+=4;ensure(42);
+ if(mode==='type'){try{await document.fonts.load('600 110px Caveat')}catch(e){}}
+ doc.addImage(sigImage(),'JPEG',M,y,75,20);
+ y+=21;doc.setDrawColor(164,164,164);doc.line(M,y,M+80,y);y+=5;
+ doc.setFontSize(9);soft();doc.text('Signature'+(mode==='type'?' (typed)':' (drawn)'),M,y);
+ doc.setFontSize(11);ink();doc.text(name,M+100,y-6);doc.text(fmt(signedAt),M+150,y-6);
+ doc.setFontSize(9);soft();doc.text('Name',M+100,y);doc.text('Date',M+150,y);
+
+ const n=doc.getNumberOfPages();
+ for(let p=1;p<=n;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(164,164,164);doc.setFont('helvetica','normal');
+  doc.text('Rebuilt By Scarbs  ·  rebuiltbyscarbs.co.uk  ·  Confidential health information',M,289);doc.text(`${p} / ${n}`,W-M,289,{align:'right'})}
+ const safe=name.replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'Client';
+ const filename=`PAR-Q ${safe} ${signedAt.getFullYear()}-${String(signedAt.getMonth()+1).padStart(2,'0')}-${String(signedAt.getDate()).padStart(2,'0')}.pdf`;
+ return {doc,filename,name,email,areas};
+}
+async function sendCopy(r){
+ const pdf=r.doc.output('datauristring').split(',')[1];
+ const yes=QS.map((_,i)=>ans(i)==='yes'?i+1:0).filter(Boolean);
+ const res=await fetch('/api/parq',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({name:r.name,email:r.email,filename:r.filename,pdf,yes,areas:r.areas,website:$('website').value})});
+ if(!res.ok)throw new Error('send '+res.status);
+}
+
+$('parq').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const bad=validate(),fe=$('formErr');
+ if(bad.length){fe.textContent=`${bad.length} thing${bad.length>1?'s':''} still to fill in. I've highlighted ${bad.length>1?'them':'it'} in red.`;fe.classList.add('on');$(bad[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+ fe.classList.remove('on');
+ if(!window.jspdf){fe.textContent="The PDF tool didn't load. Check your connection and try again.";fe.classList.add('on');return}
+ const btn=$('go');btn.disabled=true;btn.textContent='Building your PDF…';
+ let r;
+ try{r=await makePDF();r.doc.save(r.filename)}
+ catch(err){console.error(err);fe.textContent='Something went wrong building the PDF. Try again, or screenshot this page and send it to me.';fe.classList.add('on');btn.textContent='Sign and download PDF';btn.disabled=false;return}
+ const msg=$('sendMsg');btn.textContent='Sending your copy to Will…';
+ try{await sendCopy(r);btn.textContent='Done. Will has a copy';msg.textContent="All sorted. Your PDF has downloaded and I've got my copy. I'll go through it before we start."}
+ catch(err){console.error(err);btn.textContent='Downloaded';msg.textContent="Your PDF downloaded, but my copy didn't send. Please send the PDF to me in the 1fit app.";btn.disabled=false}
+});
+}
+</script>
+</body>
+</html>

@@ -3,5 +3,6 @@ Allow: /
 Disallow: /guide/
 Disallow: /call-booked.html
 Disallow: /injuryswaps
+Disallow: /parq
 
 Sitemap: https://rebuiltbyscarbs.co.uk/sitemap.xml
