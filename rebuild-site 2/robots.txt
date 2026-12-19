@@ -4,5 +4,6 @@ Disallow: /guide/
 Disallow: /call-booked.html
 Disallow: /injuryswaps
 Disallow: /parq
+Disallow: /app-guide
 
 Sitemap: https://rebuiltbyscarbs.co.uk/sitemap.xml

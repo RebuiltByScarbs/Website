@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>App walkthrough — The Rebuild</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* App walkthrough hub. Videos, titles and notes live in the DATA block at the bottom of this file. */
+.hub-topbar{position:sticky; top:0; z-index:10;}
+.ag{--line:rgba(255,255,255,0.12); --panel:var(--surface-dark-2);
+  max-width:1000px; margin:0 auto; padding:8px 40px 100px; color:#fff;}
+@media (max-width:640px){.ag{padding:4px 16px 80px;}}
+
+/* Progress */
+.ag-prog{background:var(--panel); border:1px solid var(--line); padding:20px 22px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-bottom:12px;}
+.ag-prog-txt{font-family:var(--font-mono); font-size:13px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel); white-space:nowrap;}
+.ag-prog-txt b{color:var(--teal-bright); font-weight:500;}
+.ag-bar{flex:1 1 200px; height:6px; background:rgba(255,255,255,0.08);}
+.ag-bar i{display:block; height:100%; width:0; background:var(--teal-bright); transition:width .3s;}
+.ag-resume{background:var(--teal); color:#fff; border:0; border-radius:2px; font:600 14px/1 var(--font-body); padding:13px 18px; min-height:44px; cursor:pointer;}
+.ag-resume:hover{background:var(--teal-deep);}
+
+/* Step jump bar */
+.ag-jump{display:flex; gap:8px; overflow-x:auto; padding:12px 0 28px; scrollbar-width:none;}
+.ag-jump a{flex:none; display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel);
+  border:1px solid var(--line); padding:10px 12px; text-decoration:none; min-height:40px;}
+.ag-jump a:hover{color:#fff; border-color:var(--steel);}
+.ag-jump a.done{color:var(--teal-bright); border-color:rgba(47,214,198,0.45);}
+.ag-jump a.soon{opacity:.45;}
+
+/* Steps */
+.ag-steps{list-style:none; margin:0; padding:0; position:relative;}
+.ag-step{position:relative; display:grid; grid-template-columns:56px minmax(0,1fr); gap:0 20px; padding-bottom:44px; scroll-margin-top:90px;}
+.ag-step::before{content:""; position:absolute; left:27px; top:60px; bottom:6px; width:2px; background:var(--line);}
+.ag-step:last-child::before{display:none;}
+.ag-step.done::before{background:rgba(47,214,198,0.45);}
+@media (max-width:640px){.ag-step{grid-template-columns:40px minmax(0,1fr); gap:0 14px;} .ag-step::before{left:19px; top:46px;}}
+
+.ag-num{width:56px; height:56px; display:flex; align-items:center; justify-content:center; font:900 30px/1 var(--font-display); color:var(--teal-bright); border:2px solid var(--teal-bright); background:var(--surface-dark);}
+.ag-step.done .ag-num{background:var(--teal-bright); color:var(--surface-dark);}
+@media (max-width:640px){.ag-num{width:40px; height:40px; font-size:22px;}}
+
+.ag-body{min-width:0;}
+.ag-kicker{font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel); margin:4px 0 6px;}
+.ag-body h2{font-size:30px; line-height:1.05; color:#fff; margin:0 0 8px;}
+@media (max-width:640px){.ag-body h2{font-size:25px;}}
+.ag-body p.ag-desc{color:var(--steel); font-size:15px; margin:0 0 16px; max-width:640px;}
+
+.ag-video{position:relative; aspect-ratio:16/9; background:#000; border:1px solid var(--line); overflow:hidden;}
+.ag-video button{all:unset; position:absolute; inset:0; cursor:pointer; display:block;}
+.ag-video img{width:100%; height:100%; object-fit:cover; display:block; opacity:.85; transition:opacity .2s;}
+.ag-video button:hover img{opacity:1;}
+.ag-video button:focus-visible{outline:2px solid var(--teal-bright); outline-offset:-2px;}
+.ag-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:76px; height:76px; background:var(--teal); display:flex; align-items:center; justify-content:center; transition:background .2s;}
+.ag-video button:hover .ag-play{background:var(--teal-bright);}
+.ag-play svg{width:28px; height:28px; fill:#fff; margin-left:4px;}
+.ag-video iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.ag-soon{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; background:var(--panel); color:var(--steel); font-family:var(--font-mono); font-size:13px; letter-spacing:0.12em; text-transform:uppercase;}
+
+.ag-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+.ag-btn{background:transparent; color:#fff; border:1px solid var(--line); border-radius:2px; font:600 14px/1 var(--font-body); padding:12px 16px; min-height:44px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; text-decoration:none;}
+.ag-btn:hover{border-color:var(--steel);}
+.ag-btn.on{background:var(--teal-bright); border-color:var(--teal-bright); color:var(--surface-dark);}
+.ag-btn svg{width:16px; height:16px;}
+
+.ag-end{background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--teal-bright); padding:26px 24px; margin-top:8px;}
+.ag-end h3{font-size:24px; color:#fff; margin:0 0 8px;}
+.ag-end p{color:var(--steel); font-size:15px; margin:0; max-width:620px;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important;}}
+</style>
+</head>
+<body class="hub-page">
+
+<div class="hub-topbar">
+  <a href="/" class="logo"><img src="/images/logo-teal.svg" alt="Rebuilt By Scarbs" class="logo-mark"><span class="logo-text">Rebuilt <b>By Scarbs</b></span></a>
+  <span class="hub-note">Members only · Share this link directly</span>
+</div>
+
+<section class="hub-hero">
+  <div class="hub-hero-inner">
+    <span class="eyebrow">The Rebuild · App walkthrough</span>
+    <h1>Get set up in the app</h1>
+    <p>Six short videos, in order. Watch them start to finish once and you'll know everything you need to train, log and check in without guessing. Tick each one off as you go and this page remembers where you got to.</p>
+  </div>
+</section>
+
+<main class="ag">
+  <div class="ag-prog">
+    <span class="ag-prog-txt"><b id="doneN">0</b> of <span id="totalN">6</span> watched</span>
+    <div class="ag-bar" aria-hidden="true"><i id="bar"></i></div>
+    <button type="button" class="ag-resume" id="resume">Start with video 1</button>
+  </div>
+  <nav class="ag-jump" id="jump" aria-label="Jump to a video"></nav>
+  <ol class="ag-steps" id="steps"></ol>
+  <section class="ag-end">
+    <h3>Done all six?</h3>
+    <p>You're set. If something in the app doesn't match what you saw here, or you're stuck on anything, message me in the app and I'll sort it.</p>
+  </section>
+</main>
+
+<footer class="footer-simple">
+  <a href="/" class="logo"><img src="/images/logo-teal.svg" alt="Rebuilt By Scarbs" class="logo-mark"><span class="logo-text">Rebuilt <b>By Scarbs</b></span></a>
+  <span style="font-size:13px;">© <span id="y"></span> The Rebuild. <a href="/privacy.html" style="color:var(--steel);">Privacy</a> · <a href="/terms.html" style="color:var(--steel);">Terms</a></span>
+  <a href="https://www.instagram.com/rebuilt.by.scarbs/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></a>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA — edit this block only.
+
+   For each video:
+   - id:    the YouTube video ID (the bit after youtu.be/). Leave '' and
+            the step shows "Coming soon".
+   - title: the heading shown for that step.
+   - desc:  one or two lines on what the video covers (optional).
+   Keep them in viewing order.
+   ===================================================================== */
+const VIDEOS = [
+  { id: 'OLqcTjMsNbc', title: 'Video 1', desc: '' },
+  { id: 'mUeg9rZlM5s', title: 'Video 2', desc: '' },
+  { id: 'V3ZdJKyrqEk', title: 'Video 3', desc: '' },
+  { id: 'W83MxOwShvM', title: 'Video 4', desc: '' },
+  { id: 'b-Q74wz4cZo', title: 'Video 5', desc: '' },
+  { id: 'E-f8LfbtmKg', title: 'Video 6', desc: '' },
+];
+/* ===================================================================== */
+
+{
+const KEY = 'rebuild-app-guide-watched';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...watched])); } catch (e) {} };
+const n = VIDEOS.length;
+
+const tick = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>';
+const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg>';
+
+$('steps').innerHTML = VIDEOS.map((v, i) => `
+  <li class="ag-step" id="video-${i+1}" data-i="${i}">
+    <div class="ag-num" aria-hidden="true">${i+1}</div>
+    <div class="ag-body">
+      <div class="ag-kicker">Step ${i+1} of ${n}</div>
+      <h2>${esc(v.title)}</h2>
+      ${v.desc ? `<p class="ag-desc">${esc(v.desc)}</p>` : ''}
+      <div class="ag-video">${v.id
+        ? `<button type="button" data-play="${i}" aria-label="Play video ${i+1}: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span class="ag-play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>`
+        : `<div class="ag-soon">Coming soon</div>`}</div>
+      ${v.id ? `<div class="ag-actions">
+        <button type="button" class="ag-btn" data-mark="${i}" aria-pressed="false">${tick}<span>Mark as watched</span></button>
+        ${i < n-1 ? `<a class="ag-btn" href="#video-${i+2}">${arrow}<span>Next: video ${i+2}</span></a>` : ''}
+      </div>` : ''}
+    </div>
+  </li>`).join('');
+
+$('jump').innerHTML = VIDEOS.map((v, i) => `<a href="#video-${i+1}" data-j="${i}" class="${v.id ? '' : 'soon'}">${i+1}. ${esc(v.title)}</a>`).join('');
+$('totalN').textContent = n;
+
+function render() {
+  const live = VIDEOS.filter(v => v.id).length;
+  VIDEOS.forEach((v, i) => {
+    const d = watched.has(v.id) && !!v.id;
+    document.querySelector(`.ag-step[data-i="${i}"]`).classList.toggle('done', d);
+    document.querySelector(`[data-j="${i}"]`).classList.toggle('done', d);
+    const b = document.querySelector(`[data-mark="${i}"]`);
+    if (b) { b.classList.toggle('on', d); b.setAttribute('aria-pressed', d); b.querySelector('span').textContent = d ? 'Watched' : 'Mark as watched'; }
+  });
+  const done = VIDEOS.filter(v => v.id && watched.has(v.id)).length;
+  $('doneN').textContent = done;
+  $('bar').style.width = (done / n * 100) + '%';
+  const next = VIDEOS.findIndex(v => v.id && !watched.has(v.id));
+  const r = $('resume');
+  if (next === -1) { r.textContent = done === n ? 'Watch again from video 1' : 'More videos coming soon'; r.dataset.go = done === n ? 0 : -1; }
+  else { r.textContent = done ? `Continue with video ${next+1}` : 'Start with video 1'; r.dataset.go = next; }
+  r.hidden = live === 0 || r.dataset.go === '-1';
+}
+
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-play]');
+  if (p) {
+    const i = +p.dataset.play, id = VIDEOS[i].id;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    f.title = `Video ${i+1}: ${VIDEOS[i].title}`;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    p.replaceWith(f);
+    return;
+  }
+  const m = e.target.closest('[data-mark]');
+  if (m) {
+    const id = VIDEOS[+m.dataset.mark].id;
+    watched.has(id) ? watched.delete(id) : watched.add(id);
+    save(); render();
+    return;
+  }
+  if (e.target.id === 'resume') {
+    const i = +e.target.dataset.go;
+    if (i >= 0) document.getElementById(`video-${i+1}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+$('y').textContent = new Date().getFullYear();
+render();
+}
+</script>
+</body>
+</html>
