@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal training packages — Rebuilt By Scarbs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* Personal training packages. Prices and terms live in the PRICES block in the HTML below. */
+.hub-topbar{position:sticky; top:0; z-index:10;}
+.pt{--line:rgba(255,255,255,0.12); --panel:var(--surface-dark-2);
+  max-width:1000px; margin:0 auto; padding:8px 40px 100px; color:#fff; display:flex; flex-direction:column; gap:64px;}
+@media (max-width:640px){.pt{padding:4px 16px 80px; gap:48px;}}
+.pt h2{font-size:30px; line-height:1.05; color:#fff; margin:0;}
+.pt .sec-sub{color:var(--steel); font-size:15px; margin:10px 0 24px; max-width:620px;}
+.pt .eyebrow{color:var(--teal-bright);}
+
+/* Package cards */
+.pk-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+@media (max-width:760px){.pk-grid{grid-template-columns:minmax(0,1fr);}}
+.pk{background:var(--panel); border:1px solid var(--line); padding:30px 28px; display:flex; flex-direction:column; gap:20px; position:relative;}
+.pk.best{border:2px solid var(--teal-bright);}
+.pk-flag{position:absolute; top:-1px; right:24px; transform:translateY(-50%); background:var(--teal-bright); color:var(--surface-dark); font-family:var(--font-mono); font-size:11px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; padding:6px 10px;}
+.pk-name{font-family:var(--font-mono); font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--steel);}
+.pk-name b{color:#fff; font-weight:500;}
+.pk-price{display:flex; align-items:baseline; gap:8px;}
+.pk-price strong{font:900 72px/0.9 var(--font-display); color:#fff;}
+.pk.best .pk-price strong{color:var(--teal-bright);}
+.pk-price span{color:var(--steel); font-size:15px;}
+.pk-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+.pk-stats div{padding:14px 0; display:flex; flex-direction:column; gap:4px;}
+.pk-stats div + div{padding-left:14px; border-left:1px solid var(--line);}
+.pk-stats b{font:900 26px/1 var(--font-display); color:#fff;}
+.pk-stats small{font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--steel);}
+.pk ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+.pk li{display:flex; gap:10px; font-size:15px; color:#E6EAE9; line-height:1.45;}
+.pk li svg{flex:none; width:18px; height:18px; margin-top:2px; stroke:var(--teal-bright);}
+.pk-save{font-size:14px; color:var(--teal-bright); margin:0;}
+
+/* Included */
+.inc{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+@media (max-width:760px){.inc{grid-template-columns:minmax(0,1fr);}}
+.inc div{background:var(--surface-dark); padding:24px 24px 26px;}
+.inc .n{font:900 34px/1 var(--font-display); color:var(--teal);}
+.inc h3{font-size:20px; color:#fff; margin:10px 0 6px; text-transform:none; letter-spacing:0;}
+.inc p{color:var(--steel); font-size:15px; margin:0;}
+
+/* Bonus */
+.bonus{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--teal-bright); padding:30px 28px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; align-items:center;}
+@media (max-width:760px){.bonus{grid-template-columns:minmax(0,1fr);}}
+.bonus p{color:var(--steel); font-size:15px; margin:10px 0 0;}
+.weeks{display:flex; flex-direction:column; gap:14px;}
+.wk-row{display:flex; flex-direction:column; gap:8px;}
+.wk-row small{font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--steel);}
+.wk{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px;}
+.wk span{height:34px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:12px; background:rgba(255,255,255,0.06); border:1px solid var(--line); color:var(--steel);}
+.wk span.free{background:var(--teal-bright); border-color:var(--teal-bright); color:var(--surface-dark); font-weight:500;}
+
+/* Steps */
+.steps{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;}
+@media (max-width:760px){.steps{grid-template-columns:minmax(0,1fr);}}
+.steps li{border-top:2px solid var(--teal); padding-top:16px;}
+.steps b{font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal-bright); font-weight:500;}
+.steps h3{font-size:19px; color:#fff; margin:8px 0 6px; text-transform:none; letter-spacing:0;}
+.steps p{color:var(--steel); font-size:14px; margin:0;}
+
+/* Terms */
+.terms{display:flex; flex-direction:column; border-top:1px solid var(--line);}
+.terms div{display:grid; grid-template-columns:220px minmax(0,1fr); gap:6px 24px; padding:18px 0; border-bottom:1px solid var(--line);}
+@media (max-width:640px){.terms div{grid-template-columns:minmax(0,1fr);}}
+.terms dt{font-weight:600; color:#fff; font-size:15px;}
+.terms dd{margin:0; color:var(--steel); font-size:15px;}
+
+.cta{background:var(--teal); padding:36px 32px; display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; justify-content:space-between;}
+.cta h2{font-size:34px;}
+.cta p{margin:8px 0 0; color:#D8F3F0; font-size:15px; max-width:520px;}
+</style>
+</head>
+<body class="hub-page">
+
+<div class="hub-topbar">
+  <a href="/" class="logo"><img src="/images/logo-teal.svg" alt="Rebuilt By Scarbs" class="logo-mark"><span class="logo-text">Rebuilt <b>By Scarbs</b></span></a>
+  <span class="hub-note">Private · Shared with you directly</span>
+</div>
+
+<section class="hub-hero">
+  <div class="hub-hero-inner">
+    <span class="eyebrow">Rebuilt By Scarbs · In-person personal training</span>
+    <h1>Personal training packages</h1>
+    <p>One-to-one training at my gym, with the full coaching system wrapped around it. Pick how often you train. Everything else comes as standard.</p>
+  </div>
+</section>
+
+<main class="pt">
+
+  <!-- PRICES: change the figures in these two cards if your pricing changes -->
+  <section aria-labelledby="pk-h">
+    <h2 id="pk-h" class="sr-only" style="position:absolute;left:-9999px">Packages</h2>
+    <div class="pk-grid">
+      <article class="pk">
+        <div class="pk-name"><b>2 sessions</b> a week</div>
+        <div class="pk-price"><strong>£360</strong><span>per month</span></div>
+        <div class="pk-stats">
+          <div><b>8</b><small>Sessions</small></div>
+          <div><b>60</b><small>Minutes each</small></div>
+          <div><b>£45</b><small>Per session</small></div>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Two 1-hour one-to-one sessions every week</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Everything in the coaching system below</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Extra sessions free in 5-week months</li>
+        </ul>
+      </article>
+      <article class="pk best">
+        <span class="pk-flag">Best value</span>
+        <div class="pk-name"><b>3 sessions</b> a week</div>
+        <div class="pk-price"><strong>£530</strong><span>per month</span></div>
+        <div class="pk-stats">
+          <div><b>12</b><small>Sessions</small></div>
+          <div><b>60</b><small>Minutes each</small></div>
+          <div><b>£44.17</b><small>Per session</small></div>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Three 1-hour one-to-one sessions every week</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Everything in the coaching system below</li>
+          <li><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 8.5l3 3 7-7"/></svg>Extra sessions free in 5-week months</li>
+        </ul>
+        <p class="pk-save">£10 a month less than buying 12 sessions at the 2-a-week rate.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="inc-h">
+    <span class="eyebrow">Included in both packages</span>
+    <h2 id="inc-h" style="margin-top:10px">The session is the start, not the whole thing</h2>
+    <p class="sec-sub">An hour a few times a week only works if the other 160-odd hours are pointing the same way. This is what you get around your sessions.</p>
+    <div class="inc">
+      <div><span class="n">01</span><h3>One-to-one sessions</h3><p>Every session is a full hour, just you and me. No sharing the coach, no circuits with strangers.</p></div>
+      <div><span class="n">02</span><h3>Consultation and programme design</h3><p>A detailed consultation to start: your history, injuries, goals and the reality of your week. Then a programme built on my systems around all of it.</p></div>
+      <div><span class="n">03</span><h3>Training and nutrition in the app</h3><p>You're onboarded onto my coaching app, with your training laid out and tailored nutrition guidance that fits real life, not a meal plan you'll drop by Thursday.</p></div>
+      <div><span class="n">04</span><h3>Weekly check-ins</h3><p>A structured check-in every week so we look at what actually happened, not what we hoped would, and adjust from there.</p></div>
+      <div><span class="n">05</span><h3>Video form analysis</h3><p>Film your lifts on the days we're not together and I'll go through your form, so your technique doesn't drift between sessions.</p></div>
+      <div><span class="n">06</span><h3>WhatsApp support</h3><p>Accountability and answers between sessions. Stuck on a swap, a bad week or a menu, message me.</p></div>
+    </div>
+  </section>
+
+  <section class="bonus" aria-labelledby="bonus-h">
+    <div>
+      <span class="eyebrow">Bonus</span>
+      <h2 id="bonus-h" style="margin-top:10px">5-week months are on me</h2>
+      <p>Your monthly price covers 4 weeks of sessions. When a month runs to 5 weeks, the extra week's sessions are free. On 2 a week, that's your 9th and 10th sessions. On 3 a week, it's your 13th, 14th and 15th.</p>
+    </div>
+    <div class="weeks" aria-hidden="true">
+      <div class="wk-row"><small>2 a week · 5-week month</small><div class="wk"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span class="free">Free</span></div></div>
+      <div class="wk-row"><small>3 a week · 5-week month</small><div class="wk"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span><span class="free">Free</span></div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <span class="eyebrow">How it works</span>
+    <h2 id="how-h" style="margin:10px 0 24px">From yes to first session</h2>
+    <ol class="steps">
+      <li><b>Step 1</b><h3>Pick your package</h3><p>Tell me whether you're going 2 or 3 sessions a week.</p></li>
+      <li><b>Step 2</b><h3>Consultation</h3><p>We go through your history, goals and schedule in detail.</p></li>
+      <li><b>Step 3</b><h3>App onboarding</h3><p>Your programme and nutrition guidance go live in the app.</p></li>
+      <li><b>Step 4</b><h3>Start training</h3><p>Sessions booked in, check-ins running, and we get to work.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="terms-h">
+    <span class="eyebrow">The small print</span>
+    <h2 id="terms-h" style="margin:10px 0 24px">Billing and cancellation</h2>
+    <dl class="terms">
+      <div><dt>Billing</dt><dd>Billed monthly. The monthly price is based on a 4-week month.</dd></div>
+      <div><dt>Minimum term</dt><dd>Two months. Results take more than a few weeks, and so does doing this properly.</dd></div>
+      <div><dt>Cancelling</dt><dd>One month's (30 days') notice to cancel, given in writing. You'll keep training through your notice period.</dd></div>
+      <div><dt>5-week months</dt><dd>Sessions in a fifth week are a free bonus, so they're never added to your bill.</dd></div>
+      <div><dt>Session length</dt><dd>Every session is 60 minutes, one-to-one.</dd></div>
+    </dl>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Ready to start?</h2>
+      <p>Message me with the package you want, 2 or 3 sessions a week, and I'll send over your consultation and first session times.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-simple">
+  <a href="/" class="logo"><img src="/images/logo-teal.svg" alt="Rebuilt By Scarbs" class="logo-mark"><span class="logo-text">Rebuilt <b>By Scarbs</b></span></a>
+  <span style="font-size:13px;">© <span id="y"></span> The Rebuild. <a href="/privacy.html" style="color:var(--steel);">Privacy</a> · <a href="/terms.html" style="color:var(--steel);">Terms</a></span>
+  <a href="https://www.instagram.com/rebuilt.by.scarbs/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></a>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
