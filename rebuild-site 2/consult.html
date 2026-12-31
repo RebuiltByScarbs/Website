@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Discovery call — Rebuilt By Scarbs</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* Discovery call notebook. Pages, prompts and prices live in the PAGES / PACKAGES blocks in the script. */
+body{background:#E9EBEA; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;}
+.hub-topbar{padding:12px 20px;}
+.tb{position:sticky; top:0; z-index:20; background:var(--surface-dark); border-bottom:1px solid rgba(255,255,255,.08); padding:8px 12px calc(8px); display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+.tb .grp{display:flex; gap:4px; align-items:center; padding-right:8px; margin-right:4px; border-right:1px solid rgba(255,255,255,.12);}
+.tb .grp:last-child{border-right:0;}
+.tb button{all:unset; box-sizing:border-box; min-width:44px; height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:#C9D0CF; font:600 14px/1 var(--font-body); border-radius:2px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.tb button:hover{background:rgba(255,255,255,.06);}
+.tb button[aria-pressed=true]{background:rgba(47,214,198,.16); color:#fff; box-shadow:inset 0 -3px 0 var(--teal-bright);}
+.tb button:disabled{opacity:.35; cursor:default;}
+.tb svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.sw{width:22px; height:22px; border-radius:50%; border:2px solid rgba(255,255,255,.5);}
+.tb .name{flex:1 1 180px; min-width:150px; height:44px; background:var(--surface-dark-2); border:1px solid rgba(255,255,255,.14); color:#fff; font:500 16px var(--font-body); padding:0 12px; border-radius:0; -webkit-user-select:text; user-select:text;}
+.tb .name::placeholder{color:var(--steel);}
+.tb .go{background:var(--teal); color:#fff; padding:0 16px;}
+.tb .go:hover{background:var(--teal-deep);}
+.tb .saved{font:500 11px var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--steel); padding:0 6px; white-space:nowrap;}
+
+.book{max-width:1240px; margin:0 auto; padding:20px 16px 120px; display:flex; flex-direction:column; gap:28px;}
+.pg{position:relative;}
+.pg-bar{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font:500 12px var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft);}
+.pg-bar button{all:unset; cursor:pointer; color:var(--ink-soft); padding:8px 4px; font:inherit;}
+.pg-bar button:hover{color:var(--teal-deep);}
+.sheet{position:relative; width:100%; aspect-ratio:1414/1000; background:#fff; box-shadow:0 1px 0 rgba(0,0,0,.06); border:1px solid #D5D8D6; overflow:hidden;}
+.sheet canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+.sheet canvas.ink{touch-action:pan-y pinch-zoom;}
+body.finger .sheet canvas.ink{touch-action:none;}
+.sheet.erasing canvas.ink{cursor:cell;}
+.addp{all:unset; align-self:center; cursor:pointer; border:1px dashed #A9AEAC; color:var(--ink-soft); padding:16px 28px; font:600 15px var(--font-body);}
+.addp:hover{border-color:var(--teal); color:var(--teal-deep);}
+
+.modal{position:fixed; inset:0; z-index:50; background:rgba(14,23,22,.7); display:none; align-items:center; justify-content:center; padding:20px;}
+.modal.on{display:flex;}
+.modal .box{background:#fff; max-width:440px; width:100%; padding:28px 26px; border-top:4px solid var(--teal);}
+.modal h2{font-size:28px; margin:0 0 8px;}
+.modal p{font-size:15px; color:var(--ink-soft); margin:0 0 20px;}
+.modal .row{display:flex; flex-wrap:wrap; gap:10px;}
+.modal button{all:unset; cursor:pointer; min-height:48px; padding:0 18px; display:inline-flex; align-items:center; font:600 15px var(--font-body); border-radius:2px; border:1px solid #C9CCCA;}
+.modal button.pri{background:var(--teal); border-color:var(--teal); color:#fff;}
+.modal button.pri:hover{background:var(--teal-deep);}
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--surface-dark); color:#fff; padding:12px 18px; font:500 14px var(--font-body); z-index:60; display:none;}
+.toast.on{display:block;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important;}}
+</style>
+</head>
+<body class="hub-page" style="background:#E9EBEA">
+
+<div class="hub-topbar">
+  <a href="/" class="logo"><img src="/images/logo-teal.svg" alt="Rebuilt By Scarbs" class="logo-mark"><span class="logo-text">Rebuilt <b>By Scarbs</b></span></a>
+  <span class="hub-note">Coach only · Discovery call notes</span>
+</div>
+
+<div class="tb" role="toolbar" aria-label="Pen tools">
+  <input class="name" id="name" type="text" placeholder="Client name" autocomplete="off" autocapitalize="words">
+  <div class="grp">
+    <button type="button" data-tool="pen" data-color="#13201E" aria-label="Black pen"><span class="sw" style="background:#13201E"></span></button>
+    <button type="button" data-tool="pen" data-color="#008080" aria-label="Teal pen"><span class="sw" style="background:#008080"></span></button>
+    <button type="button" data-tool="pen" data-color="#C0392B" aria-label="Red pen"><span class="sw" style="background:#C0392B"></span></button>
+    <button type="button" data-tool="hl" aria-label="Highlighter"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6v-5z"/><path d="M4 21h9" stroke="#E8C989" stroke-width="3"/></svg></button>
+    <button type="button" data-tool="eraser" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M8 20h12"/><path d="M4.5 15.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7z"/></svg></button>
+    <button type="button" data-size aria-label="Pen thickness" id="size"><svg viewBox="0 0 24 24"><path d="M4 8h16" stroke-width="1.2"/><path d="M4 13h16" stroke-width="2.4"/><path d="M4 18.5h16" stroke-width="3.6"/></svg><span id="sizeL">M</span></button>
+  </div>
+  <div class="grp">
+    <button type="button" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button type="button" id="redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+    <button type="button" id="finger" aria-pressed="false" aria-label="Draw with finger"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V12m0-1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.5 15a1.5 1.5 0 0 1 2.5-1.6L9 16"/></svg><span>Finger</span></button>
+  </div>
+  <div class="grp">
+    <span class="saved" id="saved">Saved</span>
+    <button type="button" id="newc" aria-label="Start a new consultation"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></svg><span>New</span></button>
+    <button type="button" class="go" id="finish">Finish &amp; save PDF</button>
+  </div>
+</div>
+
+<main class="book" id="book"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mh">
+  <div class="box">
+    <h2 id="mh">Title</h2>
+    <p id="mp"></p>
+    <div class="row" id="mrow"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/js/jspdf.umd.min.js"></script>
+<script>
+/* =====================================================================
+   PAGES — the order of the notebook. Types: cover, outcome, gap,
+   routine, resources, battle, package, blank.
+   PACKAGES — prices on the Coaching Package page.
+   ===================================================================== */
+const PAGES = ['cover','outcome','gap','routine','resources','battle','package'];
+const PACKAGES = [
+  { group:'Personal Training Package', note:'Billed monthly', options:[['1 session per week','£190'],['2 sessions per week','£360'],['3 sessions per week','£530']] },
+  { group:'Hybrid Training Package',   note:'Billed monthly', options:[['1 session per week','£230'],['2 sessions per week','£410'],['3 sessions per week','£580']] },
+];
+const INCLUDED = [
+  '1-2-1 personal training sessions every week',
+  'Detailed consultation and programme design using The Rebuild System®',
+  'Tailored training and nutritional guidance',
+  'Weekly in-depth check-in process and video analysis',
+  'World-class accountability and support when you need it',
+  'Meal guides, educational content and other resources',
+];
+/* ===================================================================== */
+
+{
+const LOGO = ["M72.71,90.09l-6.92-11.750c-.74-1.26-.47-2.61.7-3.46l6.64-4.83c.67-.49.97-1.26.97-2.09v-16.44c0-.7-.16-1.33-.64-1.78l-2.09-1.97c-1.08-1.07-2.38-1.99-4.030-1.99h-34.69s-.04,51.770-.04,51.77l-4.27-2.51c-.36-.31-.57-.59-.57-1.16v-50.64c0-1.5,1.09-2.38,2.52-2.38l38.34.04c3.42,0,7.72,4.42,9.76,7.3.36.5.58,1.03.58,1.68v18.58c.05,1.85-.72,3.34-2,4.63-1.76,1.78-3.79,3.19-5.92,4.61l5.37,9.1,3.5,6.08c.33.57.18,1.18-.39,1.57l-2.3,1.56c-.45.31-.93.16-1.17-.25l-3.36-5.66Z", "M69.65,25.54l-13.23-5.56-2.98-1.11c-.65-.24-1.42.13-2.08.41l-16.34,6.83-15.33,6.39,20.54-4.3-.02,8.21-3.36,3.55c.87.05,1.55-.16,2.35-.31,10.52-1.94,17.39-2.01,28.01.07.76.15,1.35.28,1.97.2l-3.36-3.42-.02-8.32,18.41,3.86c.71.15,1.27.46,2.04.38l-16.58-6.86ZM44.18,35.75l.03-4.93c1.12,1.38,2.2,2.57,3.19,4.31l-3.23.62ZM50.21,30.73c-2.04.69-3.790.17-5.11-1.51-.31-.63.24-1.53.58-2.06l5.44.06c.46.09.38,1.06.18,1.36-.42.65-.38,1.6-1.09,2.14ZM53.13,35.91c-.72.09-1.28-.97-1.71-1.44.39-.71.92-1.15,1.57-1.62.65.44,1.14.95,1.63,1.66-.38.42-.8,1.23-1.5,1.4ZM55.65,30.83l-1.14-2.85c-.11-.26.06-.82.39-.81l5.16.03c.37.48.94,1.37.72,2.04-1.27,1.75-2.99,2-5.13,1.6ZM58.57,35.18c.87-1.69,1.85-3.06,3.18-4.43l.04,5-3.21-.57Z", "M106.02,49.93v-26.75c0-1.29-.92-2.15-2.08-2.5-13.61-4.17-28.5-9.28-41.08-15.89L54.47.39c-.88-.46-1.87-.56-2.79-.04-12.5,6.96-25.49,12.71-39.15,17.01l-10.46,3.3C.75,21.070,0,22.050,0,23.47v26.79s1.35,4.86,1.35,4.86l3.04,10.3-.08,26.7c0,1.66.58,3.05,1.71,4.2,4.37,4.69,9.11,8.89,14.15,12.89,8.68,6.89,17.87,13.010,27.5,18.46l3.82,2.05c.95.51,2.08.49,3.08-.07l10.2-5.77c8.75-5.35,17.07-11.2,24.9-17.83,3.6-3.05,7.01-6.14,10.17-9.59,1.04-1.16,1.81-2.39,1.81-4.01v-27.02s3.69-12.73,3.69-12.73l.68-2.76ZM101.19,49.49l-2.77,9.7-1.53,5.61v26.67c0,.91-.29,1.53-.88,2.1l-5.69,5.5c-5.51,4.97-11.27,9.43-17.44,13.73-6.43,4.49-12.92,8.54-19.86,12.2-11.17-6.11-21.87-13.13-31.76-21.24-3.97-3.26-7.75-6.59-11.25-10.28-.53-.61-.84-1.16-.84-2.01l.05-26.69-2.14-7.6-2.23-7.53.02-24.79c16.64-4.94,32.26-11.060,47.36-19.25.38-.3.72-.4,1.17-.25l14.82,7.38c10.73,4.84,21.71,8.82,33.02,12.15l-.04,24.61Z", "M64.94,101.66l-5.93-10.73-6.65-11.96c-.18-.33-.58-.53-.93-.53h-3.67c-1.19,0-2.26.92-2.26,2.22v25.39c0,.84.41,1.44,1.06,1.87l1.94,1.3,3.24,1.95c.73.44,1.59.56,2.4.03l9.96-6.42c1.18-.76,1.53-1.85.83-3.11ZM53.08,106.24l-2.77-1.69.03-19.3,6.25,11.33,2.92,5.24-6.42,4.430Z", "M61.37,59.09c-.01-2.34-1.85-4.18-4.21-4.18h-9.24c-1.33,0-2.42,1.03-2.42,2.39l.03,9.040c0,1.44,1.2,2.33,2.55,2.32l9.32-.07c2.37-.02,4.010-2.1,4-4.31l-.03-5.2ZM50.32,63.84v-4.17s6.2,0,6.2,0v4.17s-6.2,0-6.2,0Z"];
+const W = 1414, H = 1000;                       // logical page size (A4 landscape)
+const KEY = 'rbs-discovery-call-v1';
+const C = {ink:'#13201E', soft:'#4A5654', steel:'#A4A4A4', line:'#C9CCCA', dot:'#E3E5E4', teal:'#008080', tealB:'#2FD6C6', deep:'#045F5F', red:'#C0392B'};
+const TITLES = {cover:'Discovery call', outcome:'Ideal outcome?', gap:'The 180-day gap', routine:'Current routine', resources:'Current resources / limitations', battle:'Rapid battle plan', package:'Coaching package', blank:'Notes'};
+const $ = id => document.getElementById(id);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const ukDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+
+/* ---------- state ---------- */
+const fresh = () => ({ v:1, name:'', date:today(), pkg:null, pages: PAGES.map(t => ({type:t, strokes:[]})) });
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch (e) { S = fresh(); }
+if (!S.pages || !S.pages.length) S = fresh();
+let undoStack = [], redoStack = [];
+let tool = 'pen', color = '#13201E', sizeI = 1;
+const SIZES = [{l:'S', pen:1.6, hl:16}, {l:'M', pen:2.6, hl:24}, {l:'L', pen:4.2, hl:34}];
+
+let saveT;
+function save() {
+  $('saved').textContent = 'Saving…';
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); $('saved').textContent = 'Saved'; }
+    catch (e) { $('saved').textContent = 'Not saved'; toast("This iPad's storage is full. Finish and save the PDF now so nothing is lost."); }
+  }, 400);
+}
+
+/* ---------- page backgrounds ---------- */
+const F = { d:(w,s)=>`${w} ${s}px "Big Shoulders Display", "Arial Narrow", sans-serif`, s:(w,s)=>`${w} ${s}px "IBM Plex Sans", sans-serif`, m:(w,s)=>`${w} ${s}px "IBM Plex Mono", monospace` };
+function txt(x, t, s, x0, y0, o = {}) {
+  x.save(); x.font = s; x.fillStyle = o.c || C.ink; x.textAlign = o.a || 'left'; x.textBaseline = o.b || 'alphabetic';
+  if (o.ls) { try { x.letterSpacing = o.ls + 'px'; } catch (e) {} }
+  x.fillText(t, x0, y0); x.restore();
+}
+function dline(x, x1, y, x2, col = C.line) { x.save(); x.strokeStyle = col; x.lineWidth = 1.5; x.setLineDash([3, 5]); x.beginPath(); x.moveTo(x1, y); x.lineTo(x2, y); x.stroke(); x.restore(); }
+function vline(x, xx, y1, y2, col = C.ink, w = 1.5) { x.save(); x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(xx, y1); x.lineTo(xx, y2); x.stroke(); x.restore(); }
+function logo(x, x0, y0, h, col) { x.save(); x.translate(x0, y0); const k = h / 130.08; x.scale(k, k); x.fillStyle = col; LOGO.forEach(d => x.fill(new Path2D(d))); x.restore(); }
+function dots(x) { x.save(); x.fillStyle = C.dot; for (let yy = 150; yy < H - 70; yy += 32) for (let xx = 40; xx < W - 30; xx += 32) { x.beginPath(); x.arc(xx, yy, 1.6, 0, 7); x.fill(); } x.restore(); }
+function frame(x, i, title) {
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+  txt(x, title.toUpperCase(), F.d(900, 46), 48, 84);
+  x.save(); x.font = F.d(900, 46); const tw = Math.min(x.measureText(title.toUpperCase()).width, 700); x.restore();
+  x.save(); x.fillStyle = C.teal; x.beginPath(); x.moveTo(48, 98); x.lineTo(48 + tw, 94); x.lineTo(48 + tw, 102); x.lineTo(48, 106); x.fill(); x.restore();
+  txt(x, 'DISCOVERY CALL', F.m(500, 14), W - 48, 62, {a:'right', c:C.steel, ls:2});
+  if (S.name) txt(x, S.name, F.s(600, 18), W - 48, 88, {a:'right', c:C.soft});
+  logo(x, 46, H - 64, 40, C.ink);
+  txt(x, 'REBUILT BY SCARBS', F.d(900, 18), 86, H - 33, {c:C.ink});
+  txt(x, String(i + 1).padStart(2, '0'), F.m(500, 14), W - 48, H - 33, {a:'right', c:C.steel});
+}
+function prompts(x, list) { list.forEach(([t, px, py, a]) => txt(x, t, F.s(500, 17), px, py, {c:C.steel, a:a || 'left'})); }
+
+const BG = {
+  cover(x, i) {
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#0E1716'; x.fillRect(0, 0, 520, H);
+    x.fillStyle = C.tealB; x.fillRect(520, 0, 10, H);
+    logo(x, 60, 70, 110, C.tealB);
+    txt(x, 'DISCOVERY', F.d(900, 104), 56, 520, {c:'#fff'});
+    txt(x, 'CALL', F.d(900, 104), 56, 612, {c:C.tealB});
+    x.save(); x.fillStyle = C.teal; x.beginPath(); x.moveTo(58, 640); x.lineTo(380, 632); x.lineTo(380, 642); x.lineTo(58, 650); x.fill(); x.restore();
+    txt(x, 'REBUILT BY SCARBS · THE REBUILD', F.m(500, 14), 58, H - 48, {c:C.steel, ls:2});
+    txt(x, 'CLIENT', F.m(500, 14), 590, 120, {c:C.steel, ls:2});
+    txt(x, S.name || '', F.d(900, 54), 590, 180);
+    dline(x, 590, 198, W - 60);
+    txt(x, 'DATE', F.m(500, 14), 590, 250, {c:C.steel, ls:2});
+    txt(x, ukDate(S.date), F.s(500, 24), 590, 290);
+    dline(x, 590, 306, W - 60);
+    txt(x, 'FIRST IMPRESSIONS · HOW THEY FOUND ME · WHY NOW', F.m(500, 14), 590, 362, {c:C.steel, ls:2});
+    x.save(); x.fillStyle = C.dot; for (let yy = 400; yy < H - 50; yy += 32) for (let xx = 594; xx < W - 50; xx += 32) { x.beginPath(); x.arc(xx, yy, 1.6, 0, 7); x.fill(); } x.restore();
+  },
+  outcome(x, i) {
+    frame(x, i, TITLES.outcome); dots(x);
+    x.save(); x.strokeStyle = C.teal; x.lineWidth = 3; x.beginPath(); x.ellipse(W/2, H/2 + 30, 150, 70, 0, 0, 7); x.stroke(); x.restore();
+    txt(x, 'IDEAL OUTCOME', F.d(900, 34), W/2, H/2 + 42, {a:'center', c:C.deep});
+    prompts(x, [['What does it look like?', 60, 180], ['How will it feel?', W - 60, 180, 'right'], ['Why does it matter?', 60, H - 110], ['What has stopped them before?', W - 60, H - 110, 'right']]);
+  },
+  gap(x, i) {
+    frame(x, i, TITLES.gap);
+    const rows = ['Nutrition', 'Training', 'Confidence', 'Mindset', 'Sleep'];
+    txt(x, 'NOW', F.d(900, 30), 60, 175, {c:C.soft});
+    txt(x, 'IN 180 DAYS', F.d(900, 30), W - 60, 175, {a:'right', c:C.teal});
+    const top = 200, rh = 140;
+    rows.forEach((r, k) => {
+      const y = top + rh * (k + 1) - 18;
+      dline(x, 60, y, W/2 - 30); dline(x, W/2 + 30, y, W - 60);
+      txt(x, r.toUpperCase(), F.s(600, 15), 60, y + 22, {c:C.steel, ls:1.5});
+      txt(x, r.toUpperCase(), F.s(600, 15), W - 60, y + 22, {a:'right', c:C.steel, ls:1.5});
+    });
+    vline(x, W/2, 150, top + rh * 5 + 20, C.red, 3);
+    x.save(); x.fillStyle = C.red; x.beginPath(); x.moveTo(W/2 - 10, top + rh * 5 + 14); x.lineTo(W/2 + 10, top + rh * 5 + 14); x.lineTo(W/2, top + rh * 5 + 32); x.fill(); x.restore();
+  },
+  routine(x, i) {
+    frame(x, i, TITLES.routine);
+    const blocks = ['5am–10am', '10am–2pm', '2pm–5pm', '5pm–bed'], rows = ['Movement', 'Training', 'Food', 'Work'];
+    blocks.forEach((b, k) => {
+      const bx = k % 2 ? W/2 + 20 : 60, by = k < 2 ? 140 : 540, bw = W/2 - 80, rh = 80;
+      txt(x, b.toUpperCase(), F.d(900, 30), bx, by + 26, {c:C.teal});
+      rows.forEach((r, j) => {
+        const y = by + 60 + rh * (j + 1) - 6;
+        dline(x, bx, y, bx + bw);
+        txt(x, r.toUpperCase(), F.s(600, 13), bx, y - rh + 26, {c:C.steel, ls:1.5});
+      });
+      vline(x, bx + bw, by + 48, by + 60 + rh * 4, C.ink, 1.5);
+    });
+  },
+  resources(x, i) {
+    frame(x, i, TITLES.resources);
+    const rows = ['Time available for exercise', 'Gym equipment', 'Support network', 'Training experience (years)', 'Injuries / limitations', 'Other'];
+    const top = 150, rh = 128;
+    rows.forEach((r, k) => {
+      const y = top + rh * (k + 1) - 10;
+      txt(x, r.toUpperCase(), F.s(600, 14), 60, y - rh + 40, {c:C.steel, ls:1.5});
+      dline(x, 60, y, W - 60);
+    });
+    vline(x, 380, top + 10, top + rh * rows.length - 10, C.line, 1);
+  },
+  battle(x, i) {
+    frame(x, i, TITLES.battle); dots(x);
+    x.save(); x.fillStyle = '#0E1716'; x.fillRect(W/2 - 150, H/2 - 25, 300, 86); x.fillStyle = C.tealB; x.fillRect(W/2 - 150, H/2 + 57, 300, 4); x.restore();
+    txt(x, 'THE PLAN', F.d(900, 40), W/2, H/2 + 33, {a:'center', c:'#fff'});
+    prompts(x, [['Training', 60, 180], ['Nutrition', W - 60, 180, 'right'], ['Lifestyle and recovery', 60, H - 110], ['First 2 weeks', W - 60, H - 110, 'right']]);
+  },
+  package(x, i) {
+    frame(x, i, TITLES.package);
+    let y = 160;
+    PACKAGES.forEach((g, gi) => {
+      txt(x, g.group.toUpperCase(), F.d(900, 26), 60, y + 20, {c:C.ink});
+      txt(x, g.note, F.s(400, 15), 60, y + 44, {c:C.steel});
+      y += 66;
+      g.options.forEach((o, oi) => {
+        const on = S.pkg && S.pkg[0] === gi && S.pkg[1] === oi;
+        const r = {x:60, y, w:560, h:52};
+        PKG_HITS.push({...r, gi, oi});
+        x.save();
+        if (on) { x.fillStyle = C.teal; x.fillRect(r.x, r.y, r.w, r.h); }
+        else { x.strokeStyle = C.line; x.lineWidth = 1.5; x.strokeRect(r.x + .75, r.y + .75, r.w - 1.5, r.h - 1.5); }
+        x.restore();
+        txt(x, o[0], F.s(on ? 600 : 500, 19), r.x + 20, r.y + 33, {c:on ? '#fff' : C.ink});
+        txt(x, o[1], F.d(900, 28), r.x + r.w - 20, r.y + 36, {a:'right', c:on ? '#fff' : C.teal});
+        y += 62;
+      });
+      y += 30;
+    });
+    txt(x, 'Tap an option to select it', F.s(400, 14), 60, y + 4, {c:C.steel});
+    const ix = 700;
+    txt(x, "WHAT'S INCLUDED", F.d(900, 26), ix, 180, {c:C.ink});
+    INCLUDED.forEach((t, k) => {
+      const yy = 230 + k * 62;
+      x.save(); x.strokeStyle = C.teal; x.lineWidth = 3; x.strokeRect(ix, yy - 22, 28, 28); x.beginPath(); x.moveTo(ix + 6, yy - 8); x.lineTo(ix + 12, yy - 1); x.lineTo(ix + 23, yy - 16); x.stroke(); x.restore();
+      txt(x, t, F.s(500, 17), ix + 44, yy - 2, {c:C.soft});
+    });
+    txt(x, 'NOTES', F.m(500, 14), ix, 640, {c:C.steel, ls:2});
+    dline(x, ix, 700, W - 60); dline(x, ix, 780, W - 60); dline(x, ix, 860, W - 60);
+  },
+  blank(x, i) { frame(x, i, TITLES.blank); dots(x); },
+};
+let PKG_HITS = [];
+
+/* ---------- pages ---------- */
+const book = $('book');
+const views = [];   // {bg, ink, live, sheet, ctx...}
+function buildPages() {
+  book.innerHTML = '';
+  views.length = 0;
+  S.pages.forEach((p, i) => {
+    const wrap = document.createElement('section');
+    wrap.className = 'pg';
+    wrap.innerHTML = `<div class="pg-bar"><span>${String(i + 1).padStart(2, '0')} · ${TITLES[p.type]}</span><span>${p.type === 'blank' ? '<button type="button" data-del="' + i + '">Remove page</button> · ' : ''}<button type="button" data-clear="${i}">Clear page</button></span></div>
+      <div class="sheet"><canvas class="bg"></canvas><canvas class="inkc"></canvas><canvas class="live"></canvas><canvas class="ink" aria-label="Writing area: ${TITLES[p.type]}"></canvas></div>`;
+    book.appendChild(wrap);
+    const [bg, inkc, live, hit] = wrap.querySelectorAll('canvas');
+    views.push({i, bg, inkc, live, hit, sheet: wrap.querySelector('.sheet')});
+    bindDraw(views[i]);
+  });
+  const add = document.createElement('button');
+  add.type = 'button'; add.className = 'addp'; add.id = 'addPage'; add.textContent = '+ Add a notes page';
+  book.appendChild(add);
+  sizeAll();
+}
+let DPR = 1;
+function sizeAll() {
+  views.forEach(v => {
+    const r = v.sheet.getBoundingClientRect();
+    if (!r.width) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+    const pw = Math.round(r.width * DPR), ph = Math.round(r.height * DPR);
+    [v.bg, v.inkc, v.live].forEach(c => { if (c.width !== pw) { c.width = pw; c.height = ph; } });
+    v.k = pw / W;
+    drawBg(v); drawInk(v);
+  });
+}
+function drawBg(v) {
+  const x = v.bg.getContext('2d'); x.setTransform(v.k, 0, 0, v.k, 0, 0);
+  if (S.pages[v.i].type === 'package') PKG_HITS = [];
+  BG[S.pages[v.i].type](x, v.i);
+}
+function drawInk(v) {
+  const x = v.inkc.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, v.inkc.width, v.inkc.height);
+  x.setTransform(v.k, 0, 0, v.k, 0, 0);
+  S.pages[v.i].strokes.forEach(s => paint(x, s));
+}
+
+/* ---------- ink ---------- */
+function paint(x, s) {
+  const p = s.p; if (!p.length) return;
+  x.save(); x.lineCap = 'round'; x.lineJoin = 'round';
+  if (s.t === 'hl') {
+    x.globalAlpha = .35; x.strokeStyle = s.c; x.lineWidth = s.w;
+    x.beginPath(); x.moveTo(p[0][0], p[0][1]); for (let j = 1; j < p.length; j++) x.lineTo(p[j][0], p[j][1]); if (p.length === 1) x.lineTo(p[0][0] + .1, p[0][1]); x.stroke();
+  } else {
+    x.strokeStyle = s.c; x.fillStyle = s.c;
+    if (p.length === 1) { x.beginPath(); x.arc(p[0][0], p[0][1], s.w * (0.5 + (p[0][2] ?? .5)) / 2, 0, 7); x.fill(); }
+    for (let j = 1; j < p.length; j++) {
+      const a = p[j - 1], b = p[j];
+      x.lineWidth = s.w * (0.5 + ((a[2] ?? .5) + (b[2] ?? .5)) / 2);
+      x.beginPath();
+      if (j > 1) { const z = p[j - 2]; x.moveTo((z[0] + a[0]) / 2, (z[1] + a[1]) / 2); x.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+      else { x.moveTo(a[0], a[1]); x.lineTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+      x.stroke();
+    }
+    const l = p[p.length - 1], m = p[p.length - 2];
+    if (m) { x.beginPath(); x.moveTo((m[0] + l[0]) / 2, (m[1] + l[1]) / 2); x.lineTo(l[0], l[1]); x.stroke(); }
+  }
+  x.restore();
+}
+const near = (s, px, py, r) => s.p.some(q => (q[0] - px) ** 2 + (q[1] - py) ** 2 < (r + s.w / 2) ** 2) ||
+  s.p.some((q, j) => { if (!j) return false; const a = s.p[j - 1], dx = q[0] - a[0], dy = q[1] - a[1], L = dx * dx + dy * dy || 1; let t = ((px - a[0]) * dx + (py - a[1]) * dy) / L; t = Math.max(0, Math.min(1, t)); return (a[0] + t * dx - px) ** 2 + (a[1] + t * dy - py) ** 2 < (r + s.w / 2) ** 2; });
+
+function bindDraw(v) {
+  const el = v.hit;
+  let cur = null, pid = null, erased = null, down = null;
+  const pt = e => { const r = el.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  const drawer = e => e.pointerType === 'pen' || e.pointerType === 'mouse' || (e.pointerType === 'touch' && document.body.classList.contains('finger'));
+  // Stop the Pencil from scrolling the page while still letting fingers scroll.
+  el.addEventListener('touchstart', e => { for (const t of e.touches) if (t.touchType === 'stylus') { e.preventDefault(); return; } }, {passive:false});
+  el.addEventListener('touchmove', e => { for (const t of e.touches) if (t.touchType === 'stylus') { e.preventDefault(); return; } }, {passive:false});
+
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'touch' && !document.body.classList.contains('finger')) { down = {x:e.clientX, y:e.clientY, t:Date.now(), p:pt(e)}; return; }
+    if (!drawer(e) || pid !== null) return;
+    e.preventDefault();
+    pid = e.pointerId; el.setPointerCapture(pid);
+    const [x, y] = pt(e), pr = e.pointerType === 'pen' ? e.pressure : .5;
+    if (tool === 'eraser' || (e.pointerType === 'pen' && e.buttons === 32)) { erased = []; eraseAt(v, x, y, erased); return; }
+    const sz = SIZES[sizeI];
+    cur = tool === 'hl' ? {t:'hl', c:'#F2C14E', w:sz.hl, p:[[r1(x), r1(y)]]} : {t:'pen', c:color, w:sz.pen, p:[[r1(x), r1(y), r2(pr)]]};
+    drawLive(v, cur);
+  });
+  el.addEventListener('pointermove', e => {
+    if (e.pointerId !== pid) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+    for (const ev of (evs.length ? evs : [e])) {
+      const [x, y] = pt(ev);
+      if (erased) { eraseAt(v, x, y, erased); continue; }
+      if (!cur) continue;
+      const l = cur.p[cur.p.length - 1];
+      if ((l[0] - x) ** 2 + (l[1] - y) ** 2 < 0.6) continue;
+      cur.p.push(cur.t === 'hl' ? [r1(x), r1(y)] : [r1(x), r1(y), r2(ev.pointerType === 'pen' ? ev.pressure : .5)]);
+    }
+    if (cur) drawLive(v, cur);
+  });
+  const end = e => {
+    if (down && e.pointerType === 'touch') { const d = down; down = null; if (Date.now() - d.t < 350 && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 10) tap(v, d.p); return; }
+    if (e.pointerId !== pid) return;
+    pid = null;
+    if (erased) { if (erased.length) { push({page:v.i, op:'erase', items:erased}); save(); } erased = null; return; }
+    if (cur) {
+      // A quick dot with the Pencil or mouse on a package option selects it instead of drawing.
+      if (S.pages[v.i].type === 'package' && cur.p.length <= 3 && PKG_HITS.some(r => cur.p[0][0] >= r.x && cur.p[0][0] <= r.x + r.w && cur.p[0][1] >= r.y && cur.p[0][1] <= r.y + r.h)) {
+        const q = cur.p[0]; cur = null; clearLive(v); tap(v, [q[0], q[1]]); return;
+      }
+      S.pages[v.i].strokes.push(cur);
+      paint(v.inkc.getContext('2d'), cur);
+      clearLive(v); push({page:v.i, op:'add', items:[cur]}); cur = null; save();
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', e => { down = null; if (e.pointerId === pid) end(e); });
+}
+const r1 = n => Math.round(n * 10) / 10, r2 = n => Math.round((n || .5) * 100) / 100;
+function drawLive(v, s) { const x = v.live.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, v.live.width, v.live.height); x.setTransform(v.k, 0, 0, v.k, 0, 0); paint(x, s); }
+function clearLive(v) { const x = v.live.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, v.live.width, v.live.height); }
+function eraseAt(v, x, y, acc) {
+  const st = S.pages[v.i].strokes; let hit = false;
+  for (let j = st.length - 1; j >= 0; j--) if (near(st[j], x, y, 12)) { acc.push({s:st[j], at:j}); st.splice(j, 1); hit = true; }
+  if (hit) drawInk(v);
+}
+function tap(v, [x, y]) {
+  if (S.pages[v.i].type !== 'package') return;
+  const h = PKG_HITS.find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+  if (!h) return;
+  const prev = S.pkg;
+  S.pkg = prev && prev[0] === h.gi && prev[1] === h.oi ? null : [h.gi, h.oi];
+  push({page:v.i, op:'pkg', from:prev, to:S.pkg}); drawBg(v); save();
+}
+
+/* ---------- undo / redo ---------- */
+function push(a) { undoStack.push(a); if (undoStack.length > 300) undoStack.shift(); redoStack = []; syncUR(); }
+function apply(a, undo) {
+  const st = S.pages[a.page] && S.pages[a.page].strokes; if (!st) return;
+  if (a.op === 'add') { if (undo) a.items.forEach(s => { const k = st.lastIndexOf(s); if (k > -1) st.splice(k, 1); }); else st.push(...a.items); }
+  if (a.op === 'erase') { if (undo) [...a.items].reverse().forEach(o => st.splice(Math.min(o.at, st.length), 0, o.s)); else a.items.forEach(o => { const k = st.indexOf(o.s); if (k > -1) st.splice(k, 1); }); }
+  if (a.op === 'clear') { if (undo) st.push(...a.items); else st.length = 0; }
+  if (a.op === 'pkg') { S.pkg = undo ? a.from : a.to; drawBg(views[a.page]); }
+  if (views[a.page]) drawInk(views[a.page]);
+  views[a.page] && views[a.page].sheet.scrollIntoView({block:'nearest', behavior:'smooth'});
+  save();
+}
+function syncUR() { $('undo').disabled = !undoStack.length; $('redo').disabled = !redoStack.length; }
+$('undo').onclick = () => { const a = undoStack.pop(); if (a) { apply(a, true); redoStack.push(a); } syncUR(); };
+$('redo').onclick = () => { const a = redoStack.pop(); if (a) { apply(a, false); undoStack.push(a); } syncUR(); };
+
+/* ---------- toolbar ---------- */
+function setTool(t, c) {
+  tool = t; if (c) color = c;
+  document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t && (t !== 'pen' || b.dataset.color === color)));
+  document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('erasing', t === 'eraser'));
+}
+document.querySelectorAll('[data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool, b.dataset.color));
+$('size').onclick = () => { sizeI = (sizeI + 1) % SIZES.length; $('sizeL').textContent = SIZES[sizeI].l; };
+$('finger').onclick = () => { const on = !document.body.classList.contains('finger'); document.body.classList.toggle('finger', on); $('finger').setAttribute('aria-pressed', on); toast(on ? 'Finger draws. Turn this off to scroll with your finger again.' : 'Finger scrolls. Draw with the Pencil.'); };
+$('name').value = S.name;
+$('name').addEventListener('input', () => { S.name = $('name').value.trim(); views.forEach(drawBg); save(); });
+
+book.addEventListener('click', e => {
+  if (e.target.id === 'addPage') { S.pages.push({type:'blank', strokes:[]}); save(); buildPages(); views[views.length - 1].sheet.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  const c = e.target.closest('[data-clear]');
+  if (c) { const i = +c.dataset.clear, st = S.pages[i].strokes; if (!st.length) return; push({page:i, op:'clear', items:[...st]}); st.length = 0; drawInk(views[i]); save(); toast('Page cleared. Tap undo to bring it back.'); return; }
+  const d = e.target.closest('[data-del]');
+  if (d) { const i = +d.dataset.del; ask('Remove this page?', 'Anything written on it will be deleted.', [['Remove page', () => { S.pages.splice(i, 1); undoStack = []; redoStack = []; syncUR(); save(); buildPages(); }, true], ['Keep it']]); }
+});
+
+/* ---------- dialogs ---------- */
+function ask(h, p, btns) {
+  $('mh').textContent = h; $('mp').textContent = p; const row = $('mrow'); row.innerHTML = '';
+  btns.forEach(([l, fn, pri]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = l; if (pri) b.className = 'pri'; b.onclick = () => { $('modal').classList.remove('on'); fn && fn(); }; row.appendChild(b); });
+  $('modal').classList.add('on'); row.firstChild && row.firstChild.focus();
+}
+let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
+
+$('newc').onclick = () => ask('Start a new consultation?', "This wipes the current notes from this iPad. Save the PDF first if you haven't.", [
+  ['Save PDF first', () => $('finish').click(), true],
+  ['Start new', () => { S = fresh(); undoStack = []; redoStack = []; syncUR(); $('name').value = ''; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} buildPages(); window.scrollTo(0, 0); }],
+  ['Cancel'],
+]);
+
+/* ---------- PDF ---------- */
+function pageImage(i) {
+  const k = 1.4, c = document.createElement('canvas'); c.width = W * k; c.height = H * k;
+  const x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0);
+  if (S.pages[i].type === 'package') PKG_HITS = [];
+  BG[S.pages[i].type](x, i);
+  S.pages[i].strokes.forEach(s => paint(x, s));
+  return c.toDataURL('image/jpeg', .85);
+}
+$('finish').onclick = async () => {
+  if (!S.name) { ask('Add the client name first', 'It goes on every page and in the file name.', [['OK', () => $('name').focus(), true]]); return; }
+  const btn = $('finish'); btn.disabled = true; btn.textContent = 'Building PDF…';
+  try {
+    await document.fonts.ready;
+    const {jsPDF} = window.jspdf; const doc = new jsPDF({orientation:'landscape', unit:'mm', format:'a4', compress:true});
+    S.pages.forEach((p, i) => { if (i) doc.addPage('a4', 'landscape'); doc.addImage(pageImage(i), 'JPEG', 0, 0, 297, 210); });
+    doc.setProperties({title:`Discovery call - ${S.name}`, author:'Rebuilt By Scarbs'});
+    const safe = S.name.replace(/[^\p{L}\p{N} _.-]/gu, '').trim() || 'Client';
+    const fname = `Discovery call - ${safe} - ${S.date}.pdf`;
+    const file = new File([doc.output('blob')], fname, {type:'application/pdf'});
+    const canShare = navigator.canShare && navigator.canShare({files:[file]});
+    ask('PDF ready', canShare
+      ? 'Tap Share, then choose Save to Files, Mail or Google Drive to file it in the client\'s folder.'
+      : 'Tap Download to save it, then move it into the client\'s folder.', [
+      [canShare ? 'Share / save' : 'Download', async () => {
+        if (canShare) { try { await navigator.share({files:[file], title:fname}); } catch (e) { if (e.name !== 'AbortError') doc.save(fname); } }
+        else doc.save(fname);
+      }, true],
+      ...(canShare ? [['Download instead', () => doc.save(fname)]] : []),
+      ['Close'],
+    ]);
+  } catch (e) { console.error(e); toast("Couldn't build the PDF. Try again."); }
+  finally { btn.disabled = false; btn.textContent = 'Finish & save PDF'; }
+};
+
+/* ---------- start ---------- */
+setTool('pen', '#13201E'); syncUR();
+buildPages();
+const ro = new ResizeObserver(() => sizeAll()); ro.observe(book);
+document.fonts && document.fonts.ready.then(() => views.forEach(drawBg));
+['Big Shoulders Display', 'IBM Plex Sans', 'IBM Plex Mono'].forEach(f => document.fonts && document.fonts.load(`600 20px "${f}"`).then(() => views.forEach(drawBg)).catch(() => {}));
+}
+</script>
+</body>
+</html>

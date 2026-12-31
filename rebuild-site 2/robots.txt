@@ -6,5 +6,6 @@ Disallow: /injuryswaps
 Disallow: /parq
 Disallow: /app-guide
 Disallow: /pt-packages
+Disallow: /consult
 
 Sitemap: https://rebuiltbyscarbs.co.uk/sitemap.xml
